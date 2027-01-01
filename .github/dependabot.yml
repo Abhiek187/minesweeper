@@ -16,9 +16,10 @@ updates:
         patterns:
           - "react"
           - "react-dom"
-      types:
-        patterns:
-          - "@types/*"
+          - "@types/react"
+          - "@types/react-dom"
+      dev:
+        dependency-type: "development"
 
   # Maintain dependencies for GitHub Actions
   - package-ecosystem: "github-actions"

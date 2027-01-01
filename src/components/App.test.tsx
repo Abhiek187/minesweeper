@@ -1,4 +1,3 @@
-/* eslint-disable testing-library/no-node-access */
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import App from "./App";
 
@@ -13,7 +12,6 @@ let mineTiles: HTMLButtonElement[];
 
 beforeEach(() => {
   // Load App and all its elements
-  // eslint-disable-next-line testing-library/no-render-in-setup
   render(<App />);
 
   titleHeading = screen.getByText(/minesweeper/i) as HTMLHeadingElement; // ignore case
@@ -68,7 +66,7 @@ describe("the initial game state", () => {
   });
 
   test("AI wins or loses the game", () => {
-    jest.spyOn(console, "log").mockImplementation(() => {}); // don't print the console logs
+    vi.spyOn(console, "log").mockImplementation(() => {}); // don't print the console logs
     fireEvent.click(aiButton);
 
     // Check for a winning or losing scenario
@@ -91,19 +89,19 @@ describe("the initial game state", () => {
 describe("clicking tiles", () => {
   beforeEach(() => {
     // Use a fake timer to track the timer
-    jest.useFakeTimers();
-    jest.spyOn(global, "setInterval");
+    vi.useFakeTimers();
+    vi.spyOn(window.globalThis, "setInterval");
   });
 
   afterEach(() => {
     // Switch back to real timers
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   const testTiles = (tile: number, neighbors: number[]): void => {
     fireEvent.click(mineTiles[tile]);
     act(() => {
-      jest.runOnlyPendingTimers();
+      vi.runOnlyPendingTimers();
     });
 
     // Check that a second passed and all the surrounding tiles are open
